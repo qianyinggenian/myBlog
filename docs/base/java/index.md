@@ -63,3 +63,46 @@ result.sort((a, b) -> {
     return collator.compare(a.getUserName(), b.getUserName()); // 拼音升序
 });
 ```
+
+## 6、nacos2.2.3 配置Swagger
+
+### 6.1、gateway-dev.yml中的配置
+
+#### 6.1.1、注释掉以下代码：
+
+```
+      # - id: block_swagger
+      #   uri: http://localhost
+      #   predicates:
+      #   - Path=/swagger-ui/**, /v3/api-docs/**, /v2/api-docs/**, /swagger-resources/**, /springfox.documentation.swagger.web/**, /doc.html, /swagger-ui.html
+      #   filters:
+      #   - name: RewritePath
+      #     args:
+      #       regexp: /(.*)
+      #       replacement: /error
+```
+
+#### 6.1.2 添加以下配置
+
+```
+swagger:
+  base-package: com.gdctjt.gateway
+  title: 网关系统api文档
+  description: 网关系统(gateway)
+  version: 1.0
+  production: false
+```
+
+### 6.2、各微服务中的配置
+
+#### 6.2.1 在对应为微服务中添加以下配置
+
+```
+swagger:
+  base-package: com.gdctjt.servicearea // com.gdctjt.servicearea 这个需要更改为服务的对应包名
+  title: 服务区系统api文档
+  description: 服务区系统系统
+  version: 1.0
+  production: false
+```
+
